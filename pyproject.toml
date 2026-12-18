@@ -18,6 +18,10 @@ dev = ["pytest>=8.0"]
 [tool.setuptools]
 py-modules = ["business", "calculator", "helpers"]
 
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
 [tool.pytest.ini_options]
 testpaths = ["."]
 python_files = ["test_*.py"]

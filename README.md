@@ -56,6 +56,19 @@ pytest -q
 
 Python **3.12**; application modules have no runtime dependencies beyond the stdlib.
 
+## Branch `python-fastsuit` (TDL-116 check 6)
+
+| Item | Value |
+|------|--------|
+| **Purpose** | Fast pytest baseline (&lt;15s) with cosmic-ray mutants on `app/` |
+| **Branch** | **`python-fastsuit`** |
+| **Config** | Repo-root `cosmic-ray.toml` (`module-path = "app"`) |
+| **Tests** | `test_business.py` + `tests/test_core.py` |
+
+Root `business.py` / `helpers.py` / `calculator.py` stay for **pymcdc** (flat layout). Cosmic-ray targets the small **`app`** package so `init` gets work items.
+
+Whitebox on **dev** after the TDL-116 fix; expect `cosmic_ray.json` with `baseline_seconds` &lt; 15 and `per_mutant_timeout_seconds` = 15.
+
 ## Related
 
 - Networkx run covers the **package layout** acceptance path for TDL-113.
