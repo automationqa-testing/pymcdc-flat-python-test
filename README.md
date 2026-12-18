@@ -6,12 +6,30 @@ Minimal **flat-layout** Python repository for validating [TDL-113](https://testa
 
 ```text
 pymcdc-flat-python-test/
-├── business.py       # age / order eligibility decisions
-├── helpers.py          # payment and cart validation
-├── calculator.py       # score and shipping branches
-├── test_business.py    # pytest (must not be the only files pymcdc sees)
+├── business.py
+├── helpers.py
+├── calculator.py
+├── test_business.py
+├── pyproject.toml
+├── .python-version
+├── pytest.ini
 └── README.md
 ```
+
+## What the scanner should see (coverage preview / branch assessment)
+
+After connect + branch **`python_pymcdc`** + re-sync, the profile rows should **not** stay on `-`:
+
+| Field | Expected source | Expected value (approx.) |
+|-------|-----------------|---------------------------|
+| **Build type** | `pyproject.toml` `[build-system]` | **setuptools** / pip |
+| **Language** | Root `*.py` modules | **Python** |
+| **Language version** | `requires-python` + `.python-version` | **3.12.11** (or 3.12.x) |
+| **Project type** | PEP 621 project + setuptools backend | **setuptools** (or equivalent) |
+| **Repository size** | Walk of tracked files | Small (KB range, not `-`) |
+| **Files** | File inventory from the same walk | Count of repo files (not `-`) |
+
+Production modules stay in the **repository root** (flat layout); metadata lives in standard project files only.
 
 ## Purpose
 
@@ -32,10 +50,11 @@ pymcdc-flat-python-test/
 ## Local smoke test
 
 ```bash
-python -m pytest test_business.py -q
+python -m pip install -e ".[dev]"
+pytest -q
 ```
 
-Python **3.12**; no third-party dependencies required for the application modules (pytest only needed locally for the test file).
+Python **3.12**; application modules have no runtime dependencies beyond the stdlib.
 
 ## Related
 
